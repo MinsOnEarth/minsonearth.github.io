@@ -54,34 +54,3 @@ body.is-preview [data-field]{cursor:pointer;outline:1px dashed transparent;outli
 @media(max-width:780px){.puzzle-float-block{top:138px;right:16px;padding:7px 11px 7px 9px}}
 @media(max-width:520px){.puzzle-float-block{top:auto;bottom:72px;right:14px}}
 
-
-.hero-profile-strip {
-  max-width: 960px;
-  margin: 24px auto 0;
-  padding: 0 20px;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.profile-photo {
-  width: 96px;
-  height: 96px;
-  border-radius: 50%;
-  object-fit: cover;
-  object-position: center top;
-  border: 2px solid #e4dfd3;
-  flex-shrink: 0;
-}
-
-.hero-name {
-  margin: 0 0 4px;
-  font-size: 20px;
-  font-weight: 700;
-}
-
-.hero-sub {
-  margin: 0;
-  font-size: 13px;
-  color: #647069;
-}
