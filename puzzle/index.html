@@ -405,28 +405,35 @@
     }
 
     .cell.occupied {
-      color: rgba(255, 255, 255, 0.94);
-      border-color: rgba(0, 0, 0, 0.15);
-      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.35), inset 0 -1.5px 0 rgba(0, 0, 0, 0.15);
+      color: #ffffff;
+      border-color: rgba(0, 0, 0, 0.22);
+      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.35), inset 0 -1.5px 0 rgba(0, 0, 0, 0.18);
       cursor: grab;
+      z-index: 2;
     }
 
     .cell.preview-valid {
       outline: 2.5px solid #16a34a;
       outline-offset: -2px;
       filter: brightness(1.06);
+      z-index: 3;
     }
 
     .cell.preview-invalid {
-      background: rgba(239, 68, 68, 0.35) !important;
-      outline: 2px dashed #dc2626;
+      outline: 2.5px dashed #dc2626;
       outline-offset: -2px;
+      z-index: 3;
+    }
+
+    .cell:not(.occupied).preview-invalid {
+      background: rgba(239, 68, 68, 0.28);
     }
 
     .cell.hint-glow {
       outline: 2.5px solid var(--warm);
       outline-offset: -2px;
       background: var(--warm-soft);
+      z-index: 3;
     }
 
     /* Prominent Rotate & Flip Bar Right Below Board */
@@ -643,7 +650,7 @@
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -1px 0 rgba(0, 0, 0, 0.18);
     }
 
-    /* Floating Drag Ghost */
+    /* Translucent Floating Drag Ghost so Placed Blocks Remain Clearly Visible */
     .drag-ghost {
       position: fixed;
       pointer-events: none;
@@ -651,12 +658,13 @@
       display: grid;
       gap: 4px;
       transform: translate(-50%, -50%);
-      opacity: 0.92;
+      opacity: 0.56;
     }
 
     .drag-ghost-cell {
       border-radius: 6px;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22), inset 0 2px 0 rgba(255, 255, 255, 0.4);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
     }
 
     /* Modal & Toast */
@@ -1075,8 +1083,7 @@
       let isSolvedState = false;
       let cached365Solutions = null;
 
-      // Pointer Drag State
-      let dragState = null; // { pIdx, startX, startY, moved, wasPlaced, prevCells }
+      let dragState = null;
       let hoverCell = null;
       let dragGhostEl = null;
 
@@ -1172,6 +1179,30 @@
           targetCells.push([r, c]);
         }
         return { valid: true, cells: targetCells };
+      }
+
+      function getAnchorFromHover(pIdx, cell) {
+        if (!cell) return null;
+        const shape = pieceShapes[pIdx];
+        const maxR = Math.max(...shape.map(([r]) => r));
+        const maxC = Math.max(...shape.map(([, c]) => c));
+        const baseR = cell.r - Math.floor(maxR / 2);
+        const baseC = cell.c - Math.floor(maxC / 2);
+
+        if (canPlaceAt(pIdx, baseR, baseC).valid) {
+          return { r: baseR, c: baseC, valid: true };
+        }
+
+        const offsets = [[0, 0], [-1, 0], [1, 0], [0, -1], [0, 1]];
+        for (const [dr, dc] of offsets) {
+          const nr = baseR + dr;
+          const nc = baseC + dc;
+          if (canPlaceAt(pIdx, nr, nc).valid) {
+            return { r: nr, c: nc, valid: true };
+          }
+        }
+
+        return { r: baseR, c: baseC, valid: false };
       }
 
       function placePiece(pIdx, anchorR, anchorC, recordUndo = true) {
@@ -1313,12 +1344,12 @@
         let previewValid = false;
         const activeIdx = dragState ? dragState.pIdx : selectedPieceIdx;
         if (hoverCell && activeIdx !== null && (!placedMap.has(activeIdx) || (dragState && dragState.pIdx === activeIdx))) {
-          const res = canPlaceAt(activeIdx, hoverCell.r, hoverCell.c);
-          previewValid = res.valid;
+          const anchor = getAnchorFromHover(activeIdx, hoverCell);
+          previewValid = anchor.valid;
           const shape = pieceShapes[activeIdx];
           shape.forEach(([dr, dc]) => {
-            const nr = hoverCell.r + dr;
-            const nc = hoverCell.c + dc;
+            const nr = anchor.r + dr;
+            const nc = anchor.c + dc;
             if (nr >= 0 && nr < 8 && nc >= 0 && nc < 7 && BOARD_LAYOUT[nr][nc] !== null) {
               previewSet.add(`${nr},${nc}`);
             }
@@ -1379,7 +1410,8 @@
               });
               cell.addEventListener("click", () => {
                 if (!dragState && selectedPieceIdx !== null && !placedMap.has(selectedPieceIdx)) {
-                  if (!placePiece(selectedPieceIdx, r, c)) {
+                  const anchor = getAnchorFromHover(selectedPieceIdx, { r, c });
+                  if (!anchor || !placePiece(selectedPieceIdx, anchor.r, anchor.c)) {
                     showToast("Cannot place block here.");
                   }
                 }
@@ -1528,15 +1560,16 @@
       window.addEventListener("pointerup", (e) => {
         if (!dragState) return;
         const { pIdx, moved, wasPlaced, prevCells } = dragState;
-        const target = getCellAtPoint(e.clientX, e.clientY) || hoverCell;
+        const rawTarget = getCellAtPoint(e.clientX, e.clientY) || hoverCell;
+        const snapped = rawTarget ? getAnchorFromHover(pIdx, rawTarget) : null;
 
         dragState = null;
         hoverCell = null;
         removeDragGhost();
 
-        if (target && canPlaceAt(pIdx, target.r, target.c).valid) {
+        if (snapped && snapped.valid) {
           snapshotHistory();
-          placePiece(pIdx, target.r, target.c, false);
+          placePiece(pIdx, snapped.r, snapped.c, false);
         } else if (wasPlaced && !moved) {
           snapshotHistory();
           showToast(`${PIECES[pIdx].name} returned to tray.`);
