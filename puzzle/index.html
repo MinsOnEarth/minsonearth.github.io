@@ -18,8 +18,8 @@
       --board-bg: #ebe5d8;
       --cell-bg: #fffdf8;
       --cell-blocked: #275a50;
-      --shadow: 0 12px 30px rgba(31, 41, 36, 0.06);
-      --radius: 14px;
+      --shadow: 0 8px 22px rgba(31, 41, 36, 0.055);
+      --radius: 12px;
     }
 
     * {
@@ -33,8 +33,8 @@
       background: var(--bg);
       color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      font-size: 14px;
-      line-height: 1.5;
+      font-size: 13px;
+      line-height: 1.4;
       overflow-x: hidden;
     }
 
@@ -46,7 +46,7 @@
       cursor: pointer;
     }
 
-    /* Top Header & Compact Control Bar */
+    /* Compact Single-Row Top Bar */
     .topbar {
       background: var(--paper);
       border-bottom: 1px solid var(--line);
@@ -56,33 +56,33 @@
     }
 
     .topbar-inner {
-      max-width: 1280px;
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 10px 18px;
+      padding: 7px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
     .brand-group {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .back-home {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 6px 10px;
-      border-radius: 8px;
+      padding: 5px 9px;
+      border-radius: 7px;
       border: 1px solid var(--line);
       background: var(--bg);
       color: var(--muted);
       text-decoration: none;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
       transition: 0.15s ease;
     }
@@ -92,9 +92,16 @@
       border-color: var(--accent);
     }
 
+    .title-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
     .title-wrap h1 {
       margin: 0;
-      font-size: 17px;
+      font-size: 15.5px;
       font-weight: 750;
       letter-spacing: -0.02em;
       color: var(--ink);
@@ -103,15 +110,12 @@
     .tz-badge {
       font-size: 11px;
       color: var(--muted);
-      display: flex;
-      align-items: center;
-      gap: 6px;
     }
 
     .date-controls {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-wrap: wrap;
     }
 
@@ -119,14 +123,14 @@
       border: 1px solid var(--line);
       background: var(--paper);
       color: var(--ink);
-      padding: 6px 11px;
-      border-radius: 8px;
-      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 11.5px;
       font-weight: 650;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 4px;
       transition: all 0.14s ease;
     }
 
@@ -167,38 +171,37 @@
       border: 1px solid var(--line);
       background: var(--bg);
       color: var(--ink);
-      padding: 5px 9px;
-      border-radius: 8px;
-      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 7px;
+      font-size: 11.5px;
       font-weight: 650;
     }
 
     .status-strip {
       display: flex;
       align-items: center;
-      gap: 12px;
-      font-size: 12px;
-      color: var(--muted);
+      gap: 8px;
+      font-size: 11.5px;
     }
 
     .pill-stat {
       background: var(--bg);
       border: 1px solid var(--line);
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
       font-weight: 650;
       color: var(--ink);
       white-space: nowrap;
     }
 
-    /* Main 3-Column Single-Screen Layout */
+    /* Scaled 3-Column Layout */
     .workspace {
-      max-width: 1280px;
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 16px 18px 28px;
+      padding: 12px 16px 20px;
       display: grid;
-      grid-template-columns: 270px minmax(340px, 460px) minmax(300px, 1fr);
-      gap: 18px;
+      grid-template-columns: 250px minmax(310px, 375px) minmax(290px, 1fr);
+      gap: 14px;
       align-items: start;
     }
 
@@ -207,46 +210,46 @@
       position: relative;
       background-color: #fffef9;
       background-image:
-        linear-gradient(90deg, transparent 27px, rgba(202, 123, 91, 0.35) 27px, rgba(202, 123, 91, 0.35) 28.5px, transparent 28.5px),
-        repeating-linear-gradient(to bottom, transparent 0px, transparent 25px, rgba(148, 163, 184, 0.22) 25px, rgba(148, 163, 184, 0.22) 26px);
+        linear-gradient(90deg, transparent 24px, rgba(202, 123, 91, 0.35) 24px, rgba(202, 123, 91, 0.35) 25.5px, transparent 25.5px),
+        repeating-linear-gradient(to bottom, transparent 0px, transparent 21px, rgba(148, 163, 184, 0.22) 21px, rgba(148, 163, 184, 0.22) 22px);
       border: 1px solid #e2dccd;
-      border-radius: 14px;
-      padding: 18px 16px 18px 38px;
-      box-shadow: 0 8px 24px rgba(31, 41, 36, 0.05);
+      border-radius: var(--radius);
+      padding: 13px 13px 13px 33px;
+      box-shadow: var(--shadow);
     }
 
     .notebook-pin {
       position: absolute;
-      top: 12px;
-      left: 11px;
-      width: 10px;
-      height: 10px;
+      top: 10px;
+      left: 9px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
       background: var(--warm);
       box-shadow: inset 0 -1px 2px rgba(0, 0, 0, 0.25);
     }
 
     .notebook-title {
-      margin: 0 0 8px;
+      margin: 0 0 4px;
       font-family: Georgia, serif;
-      font-size: 16px;
+      font-size: 14.5px;
       font-weight: 700;
       color: var(--accent);
-      line-height: 26px;
+      line-height: 22px;
     }
 
     .notebook-list {
       margin: 0;
       padding: 0;
       list-style: none;
-      font-size: 12.5px;
+      font-size: 11.5px;
       color: #33413a;
-      line-height: 26px;
+      line-height: 22px;
     }
 
     .notebook-list li {
       position: relative;
-      padding-left: 14px;
+      padding-left: 12px;
     }
 
     .notebook-list li::before {
@@ -258,109 +261,108 @@
     }
 
     .notebook-note-footer {
-      margin-top: 8px;
-      font-size: 11.5px;
+      margin-top: 6px;
+      font-size: 11px;
       color: var(--muted);
-      line-height: 22px;
+      line-height: 18px;
       font-style: italic;
     }
 
     .side-card {
-      margin-top: 14px;
+      margin-top: 10px;
       background: var(--paper);
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      padding: 14px;
+      padding: 10px 12px;
       box-shadow: var(--shadow);
     }
 
     .side-card h3 {
-      margin: 0 0 8px;
-      font-size: 12px;
+      margin: 0 0 6px;
+      font-size: 11px;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.07em;
       color: var(--muted);
     }
 
     .hint-row {
       display: flex;
-      gap: 6px;
+      gap: 5px;
       flex-wrap: wrap;
     }
 
     .stats-mini-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-top: 8px;
+      gap: 5px;
       text-align: center;
     }
 
     .stat-box {
       background: var(--bg);
       border: 1px solid var(--line);
-      border-radius: 9px;
-      padding: 6px 4px;
+      border-radius: 8px;
+      padding: 4px 3px;
     }
 
     .stat-box strong {
       display: block;
-      font-size: 15px;
+      font-size: 13.5px;
       color: var(--accent);
     }
 
     .stat-box span {
-      font-size: 10px;
+      font-size: 9.5px;
       color: var(--muted);
     }
 
-    /* Center Column: Board + Controls + Success Banner */
+    /* Center Column: Target Date, Board, Large Rotate/Flip Buttons & History */
     .board-column {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
     .target-banner {
       width: 100%;
       background: var(--paper);
       border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 9px 14px;
+      border-radius: 10px;
+      padding: 6px 11px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
     .target-date-label {
       font-weight: 750;
-      font-size: 14px;
+      font-size: 12.5px;
       color: var(--ink);
     }
 
     .target-chips {
       display: flex;
-      gap: 5px;
+      gap: 4px;
     }
 
     .target-chip {
       background: var(--accent-soft);
       color: var(--accent);
       border: 1px solid #bfd6ca;
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 10.5px;
       font-weight: 800;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
     }
 
     .board-frame {
       width: 100%;
       background: var(--board-bg);
-      padding: 10px;
-      border-radius: 16px;
+      padding: 8px;
+      border-radius: 14px;
       border: 1px solid #d7cfc0;
       box-shadow: var(--shadow);
       touch-action: none;
@@ -370,22 +372,23 @@
     .board-grid {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      gap: 5px;
+      gap: 4px;
       aspect-ratio: 7 / 8;
     }
 
     .cell {
       position: relative;
-      border-radius: 8px;
+      border-radius: 7px;
       background: var(--cell-bg);
       border: 1px solid #dcd4c4;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 750;
       color: #46524b;
       transition: background 0.1s ease, transform 0.1s ease;
+      touch-action: none;
     }
 
     .cell.void {
@@ -398,13 +401,13 @@
       background: var(--cell-blocked);
       color: #ffffff;
       border-color: #1c443c;
-      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.25);
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.25);
     }
 
     .cell.occupied {
-      color: rgba(255, 255, 255, 0.92);
+      color: rgba(255, 255, 255, 0.94);
       border-color: rgba(0, 0, 0, 0.15);
-      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35), inset 0 -2px 0 rgba(0, 0, 0, 0.15);
+      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.35), inset 0 -1.5px 0 rgba(0, 0, 0, 0.15);
       cursor: grab;
     }
 
@@ -426,18 +429,81 @@
       background: var(--warm-soft);
     }
 
-    /* Icon-Only Transform & History Toolbar */
-    .control-bar {
+    /* Prominent Rotate & Flip Bar Right Below Board */
+    .transform-bar {
       width: 100%;
       background: var(--paper);
       border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 8px 10px;
+      border-radius: 11px;
+      padding: 7px 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      flex-wrap: wrap;
+      box-shadow: var(--shadow);
+    }
+
+    .transform-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 120px;
+    }
+
+    .rot-buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      flex: 1;
+      max-width: 220px;
+    }
+
+    .rot-btn {
+      height: 38px;
+      border: 1.5px solid #cbd5cf;
+      background: #fffefb;
+      color: var(--ink);
+      border-radius: 9px;
+      font-size: 19px;
+      font-weight: 750;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 0 #dcd6c8;
+      transition: all 0.12s ease;
+    }
+
+    .rot-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .rot-btn:active:not(:disabled) {
+      transform: translateY(1px);
+      box-shadow: 0 1px 0 #dcd6c8;
+    }
+
+    .rot-btn:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+
+    .history-bar {
+      width: 100%;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 6px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
     }
 
     .icon-group {
@@ -446,40 +512,14 @@
       gap: 5px;
     }
 
-    .icon-btn {
-      width: 36px;
-      height: 34px;
-      border: 1px solid var(--line);
-      background: var(--bg);
-      color: var(--ink);
-      border-radius: 8px;
-      font-size: 16px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: 0.14s ease;
-    }
-
-    .icon-btn:hover:not(:disabled) {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    .icon-btn:disabled {
-      opacity: 0.38;
-      cursor: not-allowed;
-    }
-
-    /* Inline Completion & Celebration Banner */
+    /* Inline Completion & Celebration Box */
     .victory-card {
       display: none;
       width: 100%;
       background: linear-gradient(135deg, #eef6f1 0%, #fbf4ee 100%);
       border: 1.5px solid #9ec2ae;
-      border-radius: 14px;
-      padding: 14px 16px;
+      border-radius: 12px;
+      padding: 11px 13px;
       box-shadow: var(--shadow);
       animation: popIn 0.25s ease;
     }
@@ -493,34 +533,34 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .victory-title {
       font-weight: 800;
-      font-size: 15px;
+      font-size: 14px;
       color: var(--accent);
     }
 
     .victory-desc {
-      margin: 0 0 11px;
-      font-size: 12.5px;
+      margin: 0 0 9px;
+      font-size: 12px;
       color: #364940;
     }
 
     .victory-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
     }
 
-    /* Right Column: Piece Tray */
+    /* Right Column: Compact Piece Tray (2x5 Grid) */
     .tray-card {
       background: var(--paper);
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      padding: 14px;
+      padding: 11px 12px;
       box-shadow: var(--shadow);
     }
 
@@ -528,12 +568,12 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .tray-header h2 {
       margin: 0;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 750;
       color: var(--ink);
     }
@@ -541,15 +581,15 @@
     .tray-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
+      gap: 6px;
     }
 
     .piece-slot {
       background: var(--bg);
       border: 1.5px solid var(--line);
-      border-radius: 11px;
-      padding: 8px;
-      min-height: 76px;
+      border-radius: 9px;
+      padding: 5px;
+      height: 64px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -574,27 +614,29 @@
     .piece-slot.placed {
       opacity: 0.42;
       background: #f1efe9;
-      cursor: pointer;
+      cursor: grab;
     }
 
     .piece-tag {
       position: absolute;
-      top: 5px;
-      left: 7px;
-      font-size: 10px;
+      top: 4px;
+      left: 6px;
+      font-size: 9.5px;
       font-weight: 750;
       color: var(--muted);
     }
 
     .mini-shape {
       display: grid;
-      gap: 2px;
+      gap: 1.5px;
+      pointer-events: none;
     }
 
     .mini-cell {
-      width: 13px;
-      height: 13px;
-      border-radius: 3px;
+      width: 11px;
+      height: 11px;
+      border-radius: 2.5px;
+      pointer-events: none;
     }
 
     .mini-cell.filled {
@@ -609,15 +651,15 @@
       display: grid;
       gap: 4px;
       transform: translate(-50%, -50%);
-      opacity: 0.9;
+      opacity: 0.92;
     }
 
     .drag-ghost-cell {
-      border-radius: 7px;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2), inset 0 2px 0 rgba(255, 255, 255, 0.4);
+      border-radius: 6px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22), inset 0 2px 0 rgba(255, 255, 255, 0.4);
     }
 
-    /* Modal */
+    /* Modal & Toast */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -636,30 +678,28 @@
     .modal-box {
       background: var(--paper);
       border: 1px solid var(--line);
-      border-radius: 16px;
-      max-width: 520px;
+      border-radius: 14px;
+      max-width: 500px;
       width: 100%;
-      padding: 20px;
+      padding: 18px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.2);
-      max-height: 85vh;
-      overflow-y: auto;
     }
 
     .modal-box h2 {
       margin: 0 0 8px;
-      font-size: 18px;
+      font-size: 16px;
     }
 
     .toast {
       position: fixed;
-      bottom: 18px;
+      bottom: 16px;
       left: 50%;
       transform: translateX(-50%) translateY(14px);
       background: #1f2924;
       color: #fff;
-      padding: 9px 16px;
+      padding: 8px 15px;
       border-radius: 999px;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       opacity: 0;
       pointer-events: none;
@@ -672,7 +712,6 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* Confetti Particles */
     .confetti-piece {
       position: fixed;
       width: 8px;
@@ -693,17 +732,17 @@
       to { opacity: 1; transform: scale(1); }
     }
 
-    @media (max-width: 1040px) {
+    @media (max-width: 980px) {
       .workspace {
         grid-template-columns: 1fr;
-        max-width: 520px;
+        max-width: 440px;
       }
       .tray-grid {
         grid-template-columns: repeat(5, 1fr);
       }
     }
 
-    @media (max-width: 520px) {
+    @media (max-width: 480px) {
       .tray-grid {
         grid-template-columns: repeat(3, 1fr);
       }
@@ -717,7 +756,7 @@
         <a href="/#about" class="back-home" aria-label="Back to portfolio">← Portfolio</a>
         <div class="title-wrap">
           <h1>2027 Daily Calendar Puzzle</h1>
-          <div class="tz-badge" id="tzInfo">Detecting local time zone...</div>
+          <span class="tz-badge" id="tzInfo">Detecting local time zone...</span>
         </div>
       </div>
 
@@ -737,20 +776,20 @@
   </header>
 
   <main class="workspace">
-    <!-- Left Column: Notebook Guide + Hints + Progress -->
+    <!-- Left Column: Ruled Notebook + Hints + Progress -->
     <aside>
       <section class="notebook-card" aria-label="How to Play">
         <span class="notebook-pin" aria-hidden="true"></span>
         <h2 class="notebook-title">How to Play</h2>
         <ul class="notebook-list">
           <li>Leave <strong>only 3 squares</strong> uncovered: today’s <strong>Month</strong>, <strong>Date</strong>, and <strong>Day</strong>.</li>
-          <li>Cover all remaining <strong>47 squares</strong> using the 10 polyomino blocks.</li>
-          <li>Drag blocks onto the board, or select a block and tap a cell.</li>
-          <li>Use the arrow buttons (or <code>R</code> / <code>F</code>) to rotate and flip pieces.</li>
-          <li>Click a placed block on the board or tray to return it.</li>
+          <li>Cover all remaining <strong>47 squares</strong> with the 10 blocks.</li>
+          <li>Drag a block onto the board, or select one and tap a square.</li>
+          <li>Tap <code>↺</code> <code>↻</code> <code>↔</code> <code>↕</code> below the board (or <code>R</code> / <code>F</code>) to rotate &amp; flip.</li>
+          <li>Click a placed block to return it, or drag it to move.</li>
         </ul>
         <div class="notebook-note-footer">
-          Mathematically verified: this exact 10-piece set solves all 365 days of 2027.
+          Verified: this fixed 10-piece set solves all 365 days of 2027.
         </div>
       </section>
 
@@ -759,7 +798,7 @@
         <div class="hint-row">
           <button class="btn" id="hintSpotBtn">Valid Spot</button>
           <button class="btn" id="hintPieceBtn">Place 1 Piece</button>
-          <button class="btn" id="solveAllBtn">Show Solution</button>
+          <button class="btn" id="solveAllBtn">Solution</button>
         </div>
       </section>
 
@@ -773,7 +812,7 @@
       </section>
     </aside>
 
-    <!-- Center Column: Target Date, 8x7 Board, Arrow Controls, Victory Box -->
+    <!-- Center Column: Target Date, 8x7 Board, Large Rotate/Flip Buttons, History -->
     <section class="board-column">
       <div class="target-banner">
         <span class="target-date-label" id="formattedDateLabel">Friday, January 1, 2027</span>
@@ -784,21 +823,24 @@
         <div class="board-grid" id="boardGrid"></div>
       </div>
 
-      <!-- Icon-Only Rotation / Flip / Undo / Redo / Reset / Check -->
-      <div class="control-bar">
-        <div class="icon-group" role="group" aria-label="Rotate and Flip">
-          <button class="icon-btn" id="rotCCWBtn" title="Rotate Counter-Clockwise" aria-label="Rotate Counter-Clockwise">↺</button>
-          <button class="icon-btn" id="rotCWBtn" title="Rotate Clockwise (R)" aria-label="Rotate Clockwise">↻</button>
-          <button class="icon-btn" id="flipHBtn" title="Flip Horizontal (F)" aria-label="Flip Horizontal">↔</button>
-          <button class="icon-btn" id="flipVBtn" title="Flip Vertical (V)" aria-label="Flip Vertical">↕</button>
+      <!-- Large Icon-Only Rotation & Flip Bar Right Below Board -->
+      <div class="transform-bar">
+        <span class="transform-label" id="transformPieceName">Z-Tetromino</span>
+        <div class="rot-buttons" role="group" aria-label="Rotate and Flip">
+          <button class="rot-btn" id="rotCCWBtn" title="Rotate Counter-Clockwise" aria-label="Rotate Counter-Clockwise">↺</button>
+          <button class="rot-btn" id="rotCWBtn" title="Rotate Clockwise (R)" aria-label="Rotate Clockwise">↻</button>
+          <button class="rot-btn" id="flipHBtn" title="Flip Horizontal (F)" aria-label="Flip Horizontal">↔</button>
+          <button class="rot-btn" id="flipVBtn" title="Flip Vertical (V)" aria-label="Flip Vertical">↕</button>
         </div>
+      </div>
 
+      <div class="history-bar">
         <div class="icon-group" role="group" aria-label="History">
           <button class="btn" id="undoBtn" disabled>Undo</button>
           <button class="btn" id="redoBtn" disabled>Redo</button>
           <button class="btn" id="resetBtn">Reset</button>
-          <button class="btn btn-primary" id="checkBtn">Check</button>
         </div>
+        <button class="btn btn-primary" id="checkBtn">Check</button>
       </div>
 
       <!-- Victory & Celebration Box -->
@@ -818,11 +860,11 @@
       </div>
     </section>
 
-    <!-- Right Column: 10 Fixed Polyomino Pieces -->
+    <!-- Right Column: Compact 10 Fixed Polyomino Pieces -->
     <aside class="tray-card">
       <div class="tray-header">
-        <h2>Fixed Block Set (10 Pieces · 47 Squares)</h2>
-        <span style="font-size:11px;color:var(--muted);" id="selectedPieceLabel">Select a piece</span>
+        <h2>Fixed Blocks (10 Pieces · 47 Sq)</h2>
+        <span style="font-size:11px;color:var(--muted);" id="selectedPieceLabel">Z-Tetromino</span>
       </div>
       <div class="tray-grid" id="trayGrid"></div>
     </aside>
@@ -832,8 +874,8 @@
   <div class="modal-backdrop" id="verifyModal">
     <div class="modal-box">
       <h2>2027 Full-Year Exact Cover Verification</h2>
-      <p id="verifySummary" style="font-size:13px;color:var(--muted);">Running 64-bit bitmask Exact Cover solver across all 365 days...</p>
-      <div id="verifyDetails" style="font-size:12px;background:var(--bg);padding:12px;border-radius:10px;border:1px solid var(--line);margin:12px 0;"></div>
+      <p id="verifySummary" style="font-size:12.5px;color:var(--muted);">Running 64-bit bitmask Exact Cover solver across all 365 days...</p>
+      <div id="verifyDetails" style="font-size:12px;background:var(--bg);padding:10px;border-radius:9px;border:1px solid var(--line);margin:10px 0;"></div>
       <div style="display:flex;gap:8px;justify-content:flex-end;">
         <button class="btn" id="downloadJsonBtn">Download 365 Solutions (JSON)</button>
         <button class="btn btn-primary" id="closeModalBtn">Close</button>
@@ -845,7 +887,6 @@
 
   <script>
     (() => {
-      // 8 rows x 7 cols = 56 grid slots, 50 active calendar cells, 6 void corners
       const BOARD_LAYOUT = [
         ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", null],
         ["JUL", "AUG", "SEP", "OCT", "NOV", "DEC", null],
@@ -862,7 +903,6 @@
       const DAYS = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
       const DAY_FULL = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
-      // 10 fixed polyominoes: 3 tetrominoes (12) + 7 pentominoes (35) = 47 squares
       const PIECES = [
         { id: "Z4", name: "Z-Tetromino", color: "#5b8fb9", cells: [[0,0],[0,1],[1,1],[1,2]] },
         { id: "L4", name: "L-Tetromino", color: "#e08e6d", cells: [[0,0],[1,0],[2,0],[2,1]] },
@@ -876,25 +916,20 @@
         { id: "Z5", name: "Z-Pentomino", color: "#c96f53", cells: [[0,0],[0,1],[1,1],[2,1],[2,2]] }
       ];
 
-      // Build coordinate map & bit indices
       const labelToCoord = {};
-      const activeCells = [];
-      let bitIndex = 0;
       const coordToBit = Array.from({ length: 8 }, () => Array(7).fill(-1));
+      let bitIndex = 0;
 
       for (let r = 0; r < 8; r++) {
         for (let c = 0; c < 7; c++) {
           const val = BOARD_LAYOUT[r][c];
           if (val !== null) {
             labelToCoord[val] = { r, c };
-            coordToBit[r][c] = bitIndex;
-            activeCells.push({ r, c, label: val, bit: bitIndex });
-            bitIndex++;
+            coordToBit[r][c] = bitIndex++;
           }
         }
       }
 
-      // Normalize polyomino coordinates
       function normalize(cells) {
         const minR = Math.min(...cells.map(([r]) => r));
         const minC = Math.min(...cells.map(([, c]) => c));
@@ -903,23 +938,11 @@
           .sort((a, b) => (a[0] - b[0]) || (a[1] - b[1]));
       }
 
-      function rotateCW(cells) {
-        return normalize(cells.map(([r, c]) => [c, -r]));
-      }
+      function rotateCW(cells) { return normalize(cells.map(([r, c]) => [c, -r])); }
+      function rotateCCW(cells) { return normalize(cells.map(([r, c]) => [-c, r])); }
+      function flipH(cells) { return normalize(cells.map(([r, c]) => [r, -c])); }
+      function flipV(cells) { return normalize(cells.map(([r, c]) => [-r, c])); }
 
-      function rotateCCW(cells) {
-        return normalize(cells.map(([r, c]) => [-c, r]));
-      }
-
-      function flipH(cells) {
-        return normalize(cells.map(([r, c]) => [r, -c]));
-      }
-
-      function flipV(cells) {
-        return normalize(cells.map(([r, c]) => [-r, c]));
-      }
-
-      // Precompute unique orientations & bitmask placements per piece
       const PIECE_ORIENTATIONS = PIECES.map((p) => {
         const seen = new Set();
         const orients = [];
@@ -956,16 +979,13 @@
                 mask |= (1n << BigInt(coordToBit[nr][nc]));
                 absCells.push([nr, nc]);
               }
-              if (valid) {
-                list.push({ pIdx, mask, cells: absCells });
-              }
+              if (valid) list.push({ pIdx, mask, cells: absCells });
             }
           }
         }
         return list;
       });
 
-      // Exact Cover Bitmask Solver (MRV heuristic)
       function solveExactCover(blockedMask, fixedPlacements = []) {
         let boardMask = blockedMask;
         const usedPieces = new Set();
@@ -981,8 +1001,6 @@
 
         function backtrack(curMask) {
           if (curMask === FULL_MASK) return true;
-
-          // Find first uncovered bit (MRV)
           let targetBit = -1;
           for (let b = 0; b < 50; b++) {
             if ((curMask & (1n << BigInt(b))) === 0n) {
@@ -1013,57 +1031,55 @@
         return backtrack(boardMask) ? result : null;
       }
 
-      // Local Timezone & Date Detection mapped to 2027
       function getLocalTodayIn2027() {
         const now = new Date();
         const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "Local Time";
-        const m = now.getMonth(); // 0-11
-        const d = now.getDate();  // 1-31
-        // 2027 is non-leap; clamp Feb 29 to Feb 28
+        const m = now.getMonth();
+        const d = now.getDate();
         const safeDay = (m === 1 && d > 28) ? 28 : d;
         const iso = `2027-${String(m + 1).padStart(2, "0")}-${String(safeDay).padStart(2, "0")}`;
         return { iso, tz, localNow: now };
       }
 
       function parseDate2027(iso) {
-        const [y, m, d] = iso.split("-").map(Number);
+        const [, m, d] = iso.split("-").map(Number);
         const dt = new Date(2027, m - 1, d);
-        const monthCode = MONTHS[dt.getMonth()];
-        const dateCode = String(dt.getDate());
-        const dayCode = DAYS[dt.getDay()];
-        const fullLabel = `${DAY_FULL[dt.getDay()]}, ${MONTH_FULL[dt.getMonth()]} ${dt.getDate()}, 2027`;
-        return { iso, dt, monthCode, dateCode, dayCode, fullLabel };
+        return {
+          iso,
+          dt,
+          monthCode: MONTHS[dt.getMonth()],
+          dateCode: String(dt.getDate()),
+          dayCode: DAYS[dt.getDay()],
+          fullLabel: `${DAY_FULL[dt.getDay()]}, ${MONTH_FULL[dt.getMonth()]} ${dt.getDate()}, 2027`
+        };
       }
 
       function getNextDateISO(iso) {
-        const [y, m, d] = iso.split("-").map(Number);
+        const [, m, d] = iso.split("-").map(Number);
         const dt = new Date(2027, m - 1, d + 1);
         if (dt.getFullYear() !== 2027) return "2027-01-01";
         return `2027-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
       }
 
-      // Game State
       const STORAGE_KEY = "calendar_puzzle_2027_v2";
       let savedRecords = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
 
       let currentISO = getLocalTodayIn2027().iso;
       let selectedPieceIdx = 0;
       let pieceShapes = PIECES.map((p) => normalize(p.cells));
-      let placedMap = new Map(); // pIdx -> { cells: [[r,c],...], color }
+      let placedMap = new Map();
       let undoStack = [];
       let redoStack = [];
-      let hintsUsed = 0;
       let elapsedSeconds = 0;
       let timerInterval = null;
       let isSolvedState = false;
       let cached365Solutions = null;
 
-      // Drag State
-      let draggingPieceIdx = null;
+      // Pointer Drag State
+      let dragState = null; // { pIdx, startX, startY, moved, wasPlaced, prevCells }
       let hoverCell = null;
       let dragGhostEl = null;
 
-      // DOM References
       const tzInfoEl = document.getElementById("tzInfo");
       const datePickerEl = document.getElementById("datePicker");
       const formattedDateLabelEl = document.getElementById("formattedDateLabel");
@@ -1073,6 +1089,7 @@
       const progressStatEl = document.getElementById("progressStat");
       const timerStatEl = document.getElementById("timerStat");
       const selectedPieceLabelEl = document.getElementById("selectedPieceLabel");
+      const transformPieceNameEl = document.getElementById("transformPieceName");
       const victoryCardEl = document.getElementById("victoryCard");
       const victoryTimeEl = document.getElementById("victoryTime");
       const victoryMessageEl = document.getElementById("victoryMessage");
@@ -1082,7 +1099,7 @@
         toastEl.textContent = msg;
         toastEl.classList.add("show");
         clearTimeout(showToast._t);
-        showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2200);
+        showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2000);
       }
 
       function formatTime(sec) {
@@ -1116,9 +1133,7 @@
         let mask = 0n;
         [info.monthCode, info.dateCode, info.dayCode].forEach((lbl) => {
           const coord = labelToCoord[lbl];
-          if (coord) {
-            mask |= (1n << BigInt(coordToBit[coord.r][coord.c]));
-          }
+          if (coord) mask |= (1n << BigInt(coordToBit[coord.r][coord.c]));
         });
         return mask;
       }
@@ -1140,9 +1155,7 @@
         const blocked = getBlockedSet(currentISO);
         const occupied = new Set();
         placedMap.forEach((val, key) => {
-          if (key !== pIdx) {
-            val.cells.forEach(([r, c]) => occupied.add(`${r},${c}`));
-          }
+          if (key !== pIdx) val.cells.forEach(([r, c]) => occupied.add(`${r},${c}`));
         });
 
         const targetCells = [];
@@ -1161,13 +1174,12 @@
         return { valid: true, cells: targetCells };
       }
 
-      function placePiece(pIdx, anchorR, anchorC) {
+      function placePiece(pIdx, anchorR, anchorC, recordUndo = true) {
         const res = canPlaceAt(pIdx, anchorR, anchorC);
         if (!res.valid) return false;
-        snapshotHistory();
+        if (recordUndo) snapshotHistory();
         placedMap.set(pIdx, { cells: res.cells, color: PIECES[pIdx].color });
 
-        // Auto-select next unplaced piece
         for (let i = 0; i < PIECES.length; i++) {
           if (!placedMap.has(i)) {
             selectedPieceIdx = i;
@@ -1215,7 +1227,6 @@
           isSolvedState = true;
           clearInterval(timerInterval);
 
-          // Save record
           const prev = savedRecords[currentISO];
           savedRecords[currentISO] = {
             solved: true,
@@ -1240,14 +1251,13 @@
         document.getElementById("statSolved").textContent = keys.length;
         document.getElementById("statRate").textContent = `${Math.round((keys.length / 365) * 100)}%`;
 
-        // Calculate consecutive streak ending at currentISO or latest solved date
         let streak = 0;
         if (keys.length > 0) {
           const set = new Set(keys);
           let cursor = set.has(currentISO) ? currentISO : keys[keys.length - 1];
           while (set.has(cursor)) {
             streak++;
-            const [y, m, d] = cursor.split("-").map(Number);
+            const [, m, d] = cursor.split("-").map(Number);
             const prevDt = new Date(2027, m - 1, d - 1);
             if (prevDt.getFullYear() !== 2027) break;
             cursor = `2027-${String(prevDt.getMonth() + 1).padStart(2, "0")}-${String(prevDt.getDate()).padStart(2, "0")}`;
@@ -1270,7 +1280,6 @@
         placedMap.clear();
         undoStack = [];
         redoStack = [];
-        hintsUsed = 0;
         elapsedSeconds = 0;
         isSolvedState = false;
         timerStatEl.textContent = "00:00";
@@ -1278,6 +1287,17 @@
         updateHistoryButtons();
         startTimer();
         renderAll();
+      }
+
+      function getCellAtPoint(x, y) {
+        const rect = boardGridEl.getBoundingClientRect();
+        if (x < rect.left || x > rect.right || y < rect.top || y > rect.bottom) return null;
+        const colW = rect.width / 7;
+        const rowH = rect.height / 8;
+        const c = Math.floor((x - rect.left) / colW);
+        const r = Math.floor((y - rect.top) / rowH);
+        if (r < 0 || r >= 8 || c < 0 || c >= 7 || BOARD_LAYOUT[r][c] === null) return null;
+        return { r, c };
       }
 
       function renderBoard() {
@@ -1291,8 +1311,8 @@
 
         let previewSet = new Set();
         let previewValid = false;
-        const activeIdx = draggingPieceIdx !== null ? draggingPieceIdx : selectedPieceIdx;
-        if (hoverCell && activeIdx !== null && !placedMap.has(activeIdx)) {
+        const activeIdx = dragState ? dragState.pIdx : selectedPieceIdx;
+        if (hoverCell && activeIdx !== null && (!placedMap.has(activeIdx) || (dragState && dragState.pIdx === activeIdx))) {
           const res = canPlaceAt(activeIdx, hoverCell.r, hoverCell.c);
           previewValid = res.valid;
           const shape = pieceShapes[activeIdx];
@@ -1331,16 +1351,34 @@
               const occ = occupiedCellMap.get(key);
               cell.classList.add("occupied");
               cell.style.background = occ.color;
-              cell.title = `${PIECES[occ.pIdx].name} — Click to remove`;
-              cell.addEventListener("click", () => removePiece(occ.pIdx));
+              cell.title = `${PIECES[occ.pIdx].name} — Drag to move or click to remove`;
+              cell.addEventListener("pointerdown", (e) => {
+                e.preventDefault();
+                selectedPieceIdx = occ.pIdx;
+                const prevCells = placedMap.get(occ.pIdx).cells.map((pt) => [...pt]);
+                dragState = {
+                  pIdx: occ.pIdx,
+                  startX: e.clientX,
+                  startY: e.clientY,
+                  moved: false,
+                  wasPlaced: true,
+                  prevCells
+                };
+                placedMap.delete(occ.pIdx);
+                hoverCell = getCellAtPoint(e.clientX, e.clientY);
+                renderAll();
+                createDragGhost(occ.pIdx, e.clientX, e.clientY);
+              });
               filledCount++;
             } else {
-              cell.addEventListener("mouseenter", () => {
-                hoverCell = { r, c };
-                renderBoard();
+              cell.addEventListener("pointerenter", () => {
+                if (!dragState) {
+                  hoverCell = { r, c };
+                  renderBoard();
+                }
               });
               cell.addEventListener("click", () => {
-                if (selectedPieceIdx !== null && !placedMap.has(selectedPieceIdx)) {
+                if (!dragState && selectedPieceIdx !== null && !placedMap.has(selectedPieceIdx)) {
                   if (!placePiece(selectedPieceIdx, r, c)) {
                     showToast("Cannot place block here.");
                   }
@@ -1361,9 +1399,14 @@
 
       function renderTray() {
         trayGridEl.innerHTML = "";
-        if (selectedPieceIdx !== null) {
-          selectedPieceLabelEl.textContent = PIECES[selectedPieceIdx].name;
-        }
+        const labelText = selectedPieceIdx !== null ? PIECES[selectedPieceIdx].name : "Select a piece";
+        selectedPieceLabelEl.textContent = labelText;
+        transformPieceNameEl.textContent = labelText;
+
+        const isSelectedPlaced = selectedPieceIdx !== null && placedMap.has(selectedPieceIdx);
+        ["rotCCWBtn", "rotCWBtn", "flipHBtn", "flipVBtn"].forEach((id) => {
+          document.getElementById(id).disabled = selectedPieceIdx === null || isSelectedPlaced;
+        });
 
         PIECES.forEach((p, idx) => {
           const slot = document.createElement("div");
@@ -1383,7 +1426,7 @@
 
           const mini = document.createElement("div");
           mini.className = "mini-shape";
-          mini.style.gridTemplateColumns = `repeat(${maxC}, 13px)`;
+          mini.style.gridTemplateColumns = `repeat(${maxC}, 11px)`;
           for (let r = 0; r < maxR; r++) {
             for (let c = 0; c < maxC; c++) {
               const mc = document.createElement("div");
@@ -1398,14 +1441,25 @@
           slot.appendChild(mini);
 
           slot.addEventListener("pointerdown", (e) => {
-            if (placedMap.has(idx)) {
-              removePiece(idx);
-              showToast(`${p.name} returned to tray.`);
-              return;
-            }
+            e.preventDefault();
             selectedPieceIdx = idx;
-            draggingPieceIdx = idx;
-            renderTray();
+            const wasPlaced = placedMap.has(idx);
+            const prevCells = wasPlaced ? placedMap.get(idx).cells.map((pt) => [...pt]) : null;
+            if (wasPlaced) {
+              placedMap.delete(idx);
+              isSolvedState = false;
+              victoryCardEl.classList.remove("show");
+            }
+            dragState = {
+              pIdx: idx,
+              startX: e.clientX,
+              startY: e.clientY,
+              moved: false,
+              wasPlaced,
+              prevCells
+            };
+            hoverCell = getCellAtPoint(e.clientX, e.clientY);
+            renderAll();
             createDragGhost(idx, e.clientX, e.clientY);
           });
 
@@ -1421,7 +1475,7 @@
         const set = new Set(shape.map(([r, c]) => `${r},${c}`));
 
         const sampleCell = boardGridEl.querySelector(".cell");
-        const size = sampleCell ? sampleCell.getBoundingClientRect().width : 42;
+        const size = sampleCell ? sampleCell.getBoundingClientRect().width : 38;
 
         const ghost = document.createElement("div");
         ghost.className = "drag-ghost";
@@ -1452,35 +1506,47 @@
       }
 
       window.addEventListener("pointermove", (e) => {
-        if (draggingPieceIdx === null) return;
+        if (!dragState) return;
+        if (Math.hypot(e.clientX - dragState.startX, e.clientY - dragState.startY) > 5) {
+          dragState.moved = true;
+        }
         if (dragGhostEl) {
           dragGhostEl.style.left = `${e.clientX}px`;
           dragGhostEl.style.top = `${e.clientY}px`;
         }
-        const el = document.elementFromPoint(e.clientX, e.clientY);
-        const cellEl = el && el.closest(".cell");
-        if (cellEl && !cellEl.classList.contains("void")) {
-          const r = Number(cellEl.dataset.r);
-          const c = Number(cellEl.dataset.c);
-          if (!hoverCell || hoverCell.r !== r || hoverCell.c !== c) {
-            hoverCell = { r, c };
-            renderBoard();
-          }
-        } else if (hoverCell !== null) {
-          hoverCell = null;
+        const nextHover = getCellAtPoint(e.clientX, e.clientY);
+        if (
+          (nextHover && !hoverCell) ||
+          (!nextHover && hoverCell) ||
+          (nextHover && hoverCell && (nextHover.r !== hoverCell.r || nextHover.c !== hoverCell.c))
+        ) {
+          hoverCell = nextHover;
           renderBoard();
         }
       });
 
-      window.addEventListener("pointerup", () => {
-        if (draggingPieceIdx !== null) {
-          if (hoverCell) {
-            placePiece(draggingPieceIdx, hoverCell.r, hoverCell.c);
-          }
-          draggingPieceIdx = null;
-          hoverCell = null;
-          removeDragGhost();
-          renderBoard();
+      window.addEventListener("pointerup", (e) => {
+        if (!dragState) return;
+        const { pIdx, moved, wasPlaced, prevCells } = dragState;
+        const target = getCellAtPoint(e.clientX, e.clientY) || hoverCell;
+
+        dragState = null;
+        hoverCell = null;
+        removeDragGhost();
+
+        if (target && canPlaceAt(pIdx, target.r, target.c).valid) {
+          snapshotHistory();
+          placePiece(pIdx, target.r, target.c, false);
+        } else if (wasPlaced && !moved) {
+          snapshotHistory();
+          showToast(`${PIECES[pIdx].name} returned to tray.`);
+          renderAll();
+        } else if (wasPlaced && prevCells) {
+          placedMap.set(pIdx, { cells: prevCells, color: PIECES[pIdx].color });
+          showToast("Cannot place block there.");
+          renderAll();
+        } else {
+          renderAll();
         }
       });
 
@@ -1489,11 +1555,10 @@
         renderTray();
       }
 
-      // Transform Actions
       function transformSelected(fn) {
         if (selectedPieceIdx === null) return;
         if (placedMap.has(selectedPieceIdx)) {
-          showToast("Remove piece from board first to rotate/flip.");
+          showToast("Click the block first to return it before rotating.");
           return;
         }
         pieceShapes[selectedPieceIdx] = fn(pieceShapes[selectedPieceIdx]);
@@ -1513,7 +1578,6 @@
         if (e.key === "v" || e.key === "V") transformSelected(flipV);
       });
 
-      // History & Check Actions
       document.getElementById("undoBtn").addEventListener("click", () => {
         if (undoStack.length === 0) return;
         const curSnap = Array.from(placedMap.entries()).map(([k, v]) => [k, v.cells.map((c) => [...c])]);
@@ -1548,7 +1612,6 @@
 
       document.getElementById("checkBtn").addEventListener("click", () => checkAutoCompletion(true));
 
-      // Victory Buttons: Celebrate, Play Again, Next Day
       document.getElementById("celebrateBtn").addEventListener("click", () => {
         triggerCelebration();
         showToast("Congratulations! Ready for tomorrow's challenge!");
@@ -1563,13 +1626,12 @@
         loadDate(getNextDateISO(currentISO));
       });
 
-      // Date Navigation
       datePickerEl.addEventListener("change", (e) => {
         if (e.target.value) loadDate(e.target.value);
       });
 
       document.getElementById("prevDayBtn").addEventListener("click", () => {
-        const [y, m, d] = currentISO.split("-").map(Number);
+        const [, m, d] = currentISO.split("-").map(Number);
         const dt = new Date(2027, m - 1, d - 1);
         if (dt.getFullYear() === 2027) {
           loadDate(`2027-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`);
@@ -1586,14 +1648,11 @@
         showToast(`Synced to local date (${local.tz})`);
       });
 
-      // Hints & Solver
       function getCurrentFixedPlacements() {
         const fixed = [];
         placedMap.forEach((val, pIdx) => {
           let mask = 0n;
-          val.cells.forEach(([r, c]) => {
-            mask |= (1n << BigInt(coordToBit[r][c]));
-          });
+          val.cells.forEach(([r, c]) => { mask |= (1n << BigInt(coordToBit[r][c])); });
           fixed.push({ pIdx, mask, cells: val.cells });
         });
         return fixed;
@@ -1609,7 +1668,6 @@
         if (!sol) return;
         const target = sol.find((s) => s.pIdx === selectedPieceIdx);
         if (target) {
-          hintsUsed++;
           target.cells.forEach(([r, c]) => {
             const el = boardGridEl.querySelector(`.cell[data-r="${r}"][data-c="${c}"]`);
             if (el) el.classList.add("hint-glow");
@@ -1624,7 +1682,6 @@
         if (!sol) return;
         const nextPiece = sol.find((s) => !placedMap.has(s.pIdx));
         if (nextPiece) {
-          hintsUsed++;
           snapshotHistory();
           placedMap.set(nextPiece.pIdx, { cells: nextPiece.cells, color: PIECES[nextPiece.pIdx].color });
           renderAll();
@@ -1644,7 +1701,6 @@
         checkAutoCompletion();
       });
 
-      // 365-Day Mathematical Verification Modal
       const verifyModal = document.getElementById("verifyModal");
       document.getElementById("verifyAllBtn").addEventListener("click", () => {
         verifyModal.classList.add("show");
@@ -1676,9 +1732,7 @@
         }, 30);
       });
 
-      document.getElementById("closeModalBtn").addEventListener("click", () => {
-        verifyModal.classList.remove("show");
-      });
+      document.getElementById("closeModalBtn").addEventListener("click", () => verifyModal.classList.remove("show"));
 
       document.getElementById("downloadJsonBtn").addEventListener("click", () => {
         if (!cached365Solutions) return;
@@ -1691,7 +1745,6 @@
         URL.revokeObjectURL(url);
       });
 
-      // Initialize with Player's Local Timezone & Date
       const initLocal = getLocalTodayIn2027();
       const localDateFormatted = initLocal.localNow.toLocaleDateString("en-US", {
         month: "short",
