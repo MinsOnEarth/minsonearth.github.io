@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>2027 Daily Calendar Puzzle · 365일 퍼페추얼 캘린더 퍼즐</title>
+  <title>2027 Daily Calendar Puzzle · 365-Day Perpetual Tile Game</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Kalam:wght@400;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-cream: #FAF7F2;
@@ -27,7 +27,7 @@
     }
 
     body {
-      font-family: 'Noto Sans KR', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-cream);
       color: var(--ink-dark);
       margin: 0;
@@ -36,7 +36,26 @@
     }
 
     .font-serif-display {
-      font-family: 'Playfair Display', 'Noto Sans KR', serif;
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .font-note {
+      font-family: 'Kalam', 'Inter', cursive, sans-serif;
+    }
+
+    /* Ruled Notebook Card Styling */
+    .notebook-card {
+      background-color: #FFFDF8;
+      background-image:
+        linear-gradient(to right, transparent 34px, rgba(218, 128, 118, 0.32) 34px, rgba(218, 128, 118, 0.32) 35.5px, transparent 35.5px),
+        repeating-linear-gradient(to bottom, transparent 0px, transparent 25px, rgba(166, 152, 130, 0.22) 25px, rgba(166, 152, 130, 0.22) 26px);
+      box-shadow:
+        0 10px 24px -8px rgba(44, 39, 34, 0.12),
+        0 2px 6px rgba(44, 39, 34, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      border: 1px solid #E4DAC9;
+      border-radius: 18px;
+      position: relative;
     }
 
     /* Recessed tactile board frame */
@@ -185,13 +204,13 @@
           27
         </div>
         <div>
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
             <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-[#2C2722]">2027 Daily Calendar Puzzle</h1>
             <span id="verified-badge" class="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">
-              ✓ 365일 검증완료
+              ✓ 365 Days Verified
             </span>
           </div>
-          <p class="text-xs text-[#786F65] hidden sm:block">오늘의 월·일·요일 3칸만 남기고 10개의 블록으로 나머지 47칸을 채우세요</p>
+          <p class="text-xs text-[#786F65] hidden sm:block">Leave only today’s Month, Date &amp; Day open—tile the remaining 47 squares with all 10 fixed blocks</p>
         </div>
       </div>
 
@@ -199,17 +218,17 @@
       <div class="flex items-center gap-2">
         <button id="btn-open-calendar" class="px-3 py-2 rounded-xl bg-white hover:bg-[#F3EFE8] text-[#2C2722] border border-[#E2D9CB] text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition">
           <span>📅</span>
-          <span>2027 달력</span>
+          <span>2027 Calendar</span>
         </button>
         <button id="btn-open-stats" class="px-3 py-2 rounded-xl bg-white hover:bg-[#F3EFE8] text-[#2C2722] border border-[#E2D9CB] text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition">
           <span>🏆</span>
-          <span class="hidden sm:inline">기록</span>
+          <span class="hidden sm:inline">Stats</span>
           <span id="header-solved-count" class="px-1.5 py-0.2 bg-[#EFE9DE] rounded-md text-xs font-bold">0/365</span>
         </button>
         <button id="btn-open-verify" class="px-3 py-2 rounded-xl bg-[#2C2722] hover:bg-[#403932] text-[#FAF7F2] text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition">
           <span>🧮</span>
-          <span class="hidden md:inline">365일 수학 검증</span>
-          <span class="md:hidden">검증</span>
+          <span class="hidden md:inline">365-Day Proof</span>
+          <span class="md:hidden">Proof</span>
         </button>
       </div>
     </div>
@@ -218,29 +237,49 @@
   <!-- Main Workspace -->
   <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 flex flex-col lg:flex-row gap-6 items-start justify-center">
 
-    <!-- Left Column: Date Selector + Puzzle Board + Primary Actions -->
+    <!-- Left Column: Ruled How-to-Play Note + Date Selector + Puzzle Board + Primary Actions -->
     <section class="w-full lg:w-auto flex flex-col items-center gap-4 flex-shrink-0">
+
+      <!-- Ruled Notebook How-to-Play Card -->
+      <aside class="notebook-card w-full max-w-[440px] pl-11 pr-4 py-3.5 text-xs text-[#3F3933]">
+        <div class="flex items-center justify-between gap-2 mb-1.5">
+          <div class="flex items-center gap-1.5">
+            <span class="text-sm" aria-hidden="true">📌</span>
+            <h2 class="font-note text-base font-bold text-[#2C2722] leading-none">How to Play · Field Note</h2>
+          </div>
+          <span id="timezone-badge" class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-[#F3ECE0] text-[#6E6459] border border-[#E2D7C5]">
+            Local TZ
+          </span>
+        </div>
+        <ul class="space-y-1.5 leading-[1.625] text-[12px] text-[#4A433B] list-disc pl-3.5">
+          <li><strong>3 Open Squares Only:</strong> Keep today’s <strong>Month</strong>, <strong>Date</strong>, and <strong>Day of Week</strong> uncovered (highlighted in gold).</li>
+          <li><strong>Tile All 47 Squares:</strong> Drag &amp; drop all <strong>10 fixed polyominoes</strong> onto the board without overlapping or going out of bounds.</li>
+          <li><strong>Rotate, Flip &amp; Recall:</strong> Use <strong>Rotate</strong> (<kbd class="px-1 py-0.2 bg-[#F3EFE8] rounded border border-[#DDD3C3] text-[10px]">R</kbd>), <strong>Flip</strong> (<kbd class="px-1 py-0.2 bg-[#F3EFE8] rounded border border-[#DDD3C3] text-[10px]">F</kbd>), or drag/tap any placed block to send it back to the tray.</li>
+          <li><strong>All 365 Days of 2027:</strong> Every day is mathematically verified with the exact same 10-piece set.</li>
+        </ul>
+      </aside>
 
       <!-- Date Navigator Card -->
       <div class="w-full max-w-[440px] bg-white rounded-2xl border border-[#E6DDD0] p-3 shadow-sm flex items-center justify-between gap-2">
-        <button id="btn-prev-day" title="이전 날짜" class="w-10 h-10 rounded-xl bg-[#F6F2EB] hover:bg-[#EBE4D8] active:scale-95 flex items-center justify-center text-[#2C2722] font-bold transition">
+        <button id="btn-prev-day" title="Previous Day" class="w-10 h-10 rounded-xl bg-[#F6F2EB] hover:bg-[#EBE4D8] active:scale-95 flex items-center justify-center text-[#2C2722] font-bold transition">
           ◀
         </button>
 
         <div class="flex flex-col items-center text-center flex-1">
-          <div class="flex items-center gap-2">
-            <span id="display-date-kr" class="text-base sm:text-lg font-extrabold text-[#2C2722]">2027년 1월 1일</span>
-            <span id="display-solved-pill" class="hidden text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">완료됨 ★</span>
+          <div class="flex items-center gap-2 flex-wrap justify-center">
+            <span id="display-date-en" class="text-base sm:text-lg font-extrabold text-[#2C2722]">Jan 1, 2027 (Fri)</span>
+            <span id="display-solved-pill" class="hidden text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Solved ★</span>
           </div>
-          <div class="flex items-center gap-1.5 mt-1 text-xs font-semibold">
-            <span class="text-[#786F65]">비워둘 칸:</span>
+          <div class="flex items-center gap-1.5 mt-1 text-xs font-semibold flex-wrap justify-center">
+            <span class="text-[#786F65]">Keep open:</span>
             <span id="target-badge-month" class="px-2 py-0.5 rounded-md bg-[#F9EFE0] text-[#9E6B24] border border-[#E5C694]">JAN</span>
             <span id="target-badge-day" class="px-2 py-0.5 rounded-md bg-[#F9EFE0] text-[#9E6B24] border border-[#E5C694]">1</span>
             <span id="target-badge-dow" class="px-2 py-0.5 rounded-md bg-[#F9EFE0] text-[#9E6B24] border border-[#E5C694]">FRI</span>
           </div>
+          <div id="local-date-note" class="text-[10px] text-[#8C8277] mt-0.5">Detected local time: --</div>
         </div>
 
-        <button id="btn-next-day" title="다음 날짜" class="w-10 h-10 rounded-xl bg-[#F6F2EB] hover:bg-[#EBE4D8] active:scale-95 flex items-center justify-center text-[#2C2722] font-bold transition">
+        <button id="btn-next-day" title="Next Day" class="w-10 h-10 rounded-xl bg-[#F6F2EB] hover:bg-[#EBE4D8] active:scale-95 flex items-center justify-center text-[#2C2722] font-bold transition">
           ▶
         </button>
       </div>
@@ -249,7 +288,7 @@
       <div class="w-full max-w-[440px] flex items-center justify-between gap-3 px-1">
         <div class="flex-1">
           <div class="flex justify-between text-xs font-semibold text-[#5E564E] mb-1">
-            <span id="progress-label">0 / 10 블록 배치됨 (0 / 47칸)</span>
+            <span id="progress-label">0 / 10 blocks placed (0 / 47 cells)</span>
             <span id="progress-percent">0%</span>
           </div>
           <div class="w-full h-2 bg-[#E8E0D4] rounded-full overflow-hidden">
@@ -274,16 +313,16 @@
       <!-- Board Bottom Action Buttons -->
       <div class="w-full max-w-[440px] grid grid-cols-4 gap-2">
         <button id="btn-undo" class="py-2.5 px-2 rounded-xl bg-white hover:bg-[#F3EFE8] disabled:opacity-40 border border-[#E2D9CB] text-xs font-bold text-[#2C2722] flex items-center justify-center gap-1 shadow-sm transition">
-          <span>↩</span><span>실행취소</span>
+          <span>↩</span><span>Undo</span>
         </button>
         <button id="btn-redo" class="py-2.5 px-2 rounded-xl bg-white hover:bg-[#F3EFE8] disabled:opacity-40 border border-[#E2D9CB] text-xs font-bold text-[#2C2722] flex items-center justify-center gap-1 shadow-sm transition">
-          <span>↪</span><span>다시실행</span>
+          <span>↪</span><span>Redo</span>
         </button>
         <button id="btn-reset" class="py-2.5 px-2 rounded-xl bg-white hover:bg-rose-50 border border-[#E2D9CB] text-xs font-bold text-rose-700 flex items-center justify-center gap-1 shadow-sm transition">
-          <span>↺</span><span>초기화</span>
+          <span>↺</span><span>Reset</span>
         </button>
         <button id="btn-check" class="py-2.5 px-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-1 shadow-sm transition">
-          <span>✓</span><span>정답확인</span>
+          <span>✓</span><span>Check</span>
         </button>
       </div>
 
@@ -296,42 +335,42 @@
       <div class="bg-white rounded-2xl border border-[#E6DDD0] p-3.5 shadow-sm flex flex-col gap-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
-            <span class="text-xs font-bold uppercase tracking-wider text-[#786F65]">블록 조작</span>
-            <span id="selected-piece-label" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#F3EFE8] text-[#2C2722]">블록 #1 선택됨</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#786F65]">Block Controls</span>
+            <span id="selected-piece-label" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#F3EFE8] text-[#2C2722]">Block #1 Selected</span>
           </div>
-          <span class="text-[11px] text-[#8C8277] hidden sm:inline">단축키: R 회전 · F 뒤집기 · Z 실행취소</span>
+          <span class="text-[11px] text-[#8C8277] hidden sm:inline">Keys: R Rotate · F Flip · Z Undo</span>
         </div>
 
         <div class="grid grid-cols-4 gap-2">
           <button id="btn-rotate-ccw" class="py-2.5 px-2 rounded-xl bg-[#F7F4EE] hover:bg-[#ECE5D8] active:scale-95 border border-[#E2D9CB] text-xs sm:text-sm font-bold text-[#2C2722] flex items-center justify-center gap-1.5 transition">
-            <span>↺</span><span>반시계 90°</span>
+            <span>↺</span><span>CCW 90°</span>
           </button>
           <button id="btn-rotate-cw" class="py-2.5 px-2 rounded-xl bg-[#F7F4EE] hover:bg-[#ECE5D8] active:scale-95 border border-[#E2D9CB] text-xs sm:text-sm font-bold text-[#2C2722] flex items-center justify-center gap-1.5 transition">
-            <span>↻</span><span>시계 90°</span>
+            <span>↻</span><span>CW 90°</span>
           </button>
           <button id="btn-flip-h" class="py-2.5 px-2 rounded-xl bg-[#F7F4EE] hover:bg-[#ECE5D8] active:scale-95 border border-[#E2D9CB] text-xs sm:text-sm font-bold text-[#2C2722] flex items-center justify-center gap-1.5 transition">
-            <span>⇄</span><span>좌우 뒤집기</span>
+            <span>⇄</span><span>Flip H</span>
           </button>
           <button id="btn-flip-v" class="py-2.5 px-2 rounded-xl bg-[#F7F4EE] hover:bg-[#ECE5D8] active:scale-95 border border-[#E2D9CB] text-xs sm:text-sm font-bold text-[#2C2722] flex items-center justify-center gap-1.5 transition">
-            <span>⇅</span><span>상하 뒤집기</span>
+            <span>⇅</span><span>Flip V</span>
           </button>
         </div>
 
         <!-- Hint Controls -->
         <div class="pt-2 border-t border-[#F0EAE0] flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
-            <span class="text-xs font-bold text-[#786F65]">💡 스마트 힌트</span>
-            <span id="hint-count-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">사용 0회</span>
+            <span class="text-xs font-bold text-[#786F65]">💡 Smart Hints</span>
+            <span id="hint-count-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">0 used</span>
           </div>
           <div class="flex items-center gap-2 flex-wrap">
             <button id="btn-hint-one" class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold transition">
-              선택 블록 위치 힌트
+              Spot Hint
             </button>
             <button id="btn-hint-place" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow-sm transition">
-              1개 자동 배치
+              Place 1 Block
             </button>
             <button id="btn-solve-all" class="px-3 py-1.5 rounded-xl bg-[#EFE9DE] hover:bg-[#E2D9CB] text-[#2C2722] text-xs font-bold transition">
-              전체 정답 보기
+              Show Solution
             </button>
           </div>
         </div>
@@ -339,13 +378,13 @@
 
       <!-- 10-Piece Block Tray -->
       <div class="bg-white rounded-2xl border border-[#E6DDD0] p-3.5 sm:p-4 shadow-sm">
-        <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center justify-between mb-3 gap-2">
           <div>
-            <h2 class="text-sm font-extrabold text-[#2C2722]">고정 퍼즐 블록 세트 (총 10개 · 47칸)</h2>
-            <p class="text-xs text-[#786F65]">블록을 보드로 드래그하거나, 보드 위 블록을 클릭·드래그해 회수하세요</p>
+            <h2 class="text-sm font-extrabold text-[#2C2722]">Fixed Polyomino Tray (10 Blocks · 47 Squares)</h2>
+            <p class="text-xs text-[#786F65]">Drag blocks onto the board, or drag/tap placed blocks to return them</p>
           </div>
-          <button id="btn-today-date" class="px-2.5 py-1.5 rounded-lg bg-[#F5F1E9] hover:bg-[#EAE2D4] text-xs font-bold text-[#5E564E] transition">
-            오늘/1월1일
+          <button id="btn-today-date" class="px-2.5 py-1.5 rounded-lg bg-[#F5F1E9] hover:bg-[#EAE2D4] text-xs font-bold text-[#5E564E] transition whitespace-nowrap">
+            Today (Local)
           </button>
         </div>
 
@@ -362,8 +401,8 @@
     <div class="modal-animate bg-[#FAF7F2] rounded-3xl border border-[#E2D9CB] max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
       <div class="px-5 py-4 bg-white border-b border-[#E6DDD0] flex items-center justify-between">
         <div>
-          <h3 class="text-lg font-extrabold text-[#2C2722]">📅 2027년 전체 달력 & 날짜 선택</h3>
-          <p class="text-xs text-[#786F65]">날짜를 클릭하면 해당 날짜의 퍼즐로 즉시 전환됩니다 (초록색: 해결 완료)</p>
+          <h3 class="text-lg font-extrabold text-[#2C2722]">📅 2027 Full Calendar &amp; Date Picker</h3>
+          <p class="text-xs text-[#786F65]">Select any date in 2027 to load its puzzle (Green: Solved)</p>
         </div>
         <button data-close-modal="modal-calendar" class="w-9 h-9 rounded-full bg-[#F3EFE8] hover:bg-[#E5DDD0] flex items-center justify-center font-bold text-[#2C2722]">✕</button>
       </div>
@@ -377,32 +416,32 @@
   <div id="modal-stats" class="fixed inset-0 bg-black/45 backdrop-blur-xs z-40 hidden flex items-center justify-center p-4">
     <div class="modal-animate bg-[#FAF7F2] rounded-3xl border border-[#E2D9CB] max-w-lg w-full shadow-2xl overflow-hidden">
       <div class="px-5 py-4 bg-white border-b border-[#E6DDD0] flex items-center justify-between">
-        <h3 class="text-lg font-extrabold text-[#2C2722]">🏆 2027 플레이 기록 & 성취</h3>
+        <h3 class="text-lg font-extrabold text-[#2C2722]">🏆 2027 Progress &amp; Achievements</h3>
         <button data-close-modal="modal-stats" class="w-9 h-9 rounded-full bg-[#F3EFE8] hover:bg-[#E5DDD0] flex items-center justify-center font-bold text-[#2C2722]">✕</button>
       </div>
       <div class="p-5 flex flex-col gap-4">
         <div class="grid grid-cols-2 gap-3">
           <div class="bg-white p-4 rounded-2xl border border-[#E6DDD0]">
-            <div class="text-xs text-[#786F65] font-semibold">해결한 퍼즐 수</div>
+            <div class="text-xs text-[#786F65] font-semibold">Puzzles Solved</div>
             <div id="stat-total-solved" class="text-2xl font-extrabold text-[#2C2722] mt-1">0 / 365</div>
           </div>
           <div class="bg-white p-4 rounded-2xl border border-[#E6DDD0]">
-            <div class="text-xs text-[#786F65] font-semibold">2027년 완주율</div>
+            <div class="text-xs text-[#786F65] font-semibold">2027 Completion</div>
             <div id="stat-completion-rate" class="text-2xl font-extrabold text-emerald-700 mt-1">0.0%</div>
           </div>
           <div class="bg-white p-4 rounded-2xl border border-[#E6DDD0]">
-            <div class="text-xs text-[#786F65] font-semibold">연속 플레이 (Streak)</div>
-            <div id="stat-streak" class="text-2xl font-extrabold text-amber-600 mt-1">0일</div>
+            <div class="text-xs text-[#786F65] font-semibold">Best Streak</div>
+            <div id="stat-streak" class="text-2xl font-extrabold text-amber-600 mt-1">0 days</div>
           </div>
           <div class="bg-white p-4 rounded-2xl border border-[#E6DDD0]">
-            <div class="text-xs text-[#786F65] font-semibold">최고 최단 기록</div>
+            <div class="text-xs text-[#786F65] font-semibold">Fastest Solve</div>
             <div id="stat-best-time" class="text-2xl font-extrabold text-[#2C2722] mt-1">--:--</div>
           </div>
         </div>
         <div class="bg-white p-4 rounded-2xl border border-[#E6DDD0]">
-          <div class="text-xs font-bold text-[#2C2722] mb-2">최근 해결한 날짜 기록</div>
+          <div class="text-xs font-bold text-[#2C2722] mb-2">Recently Solved Dates</div>
           <div id="stat-recent-list" class="text-xs text-[#786F65] space-y-1.5 max-h-40 overflow-y-auto">
-            아직 해결한 날짜가 없습니다. 첫 퍼즐에 도전해 보세요!
+            No puzzles solved yet. Pick a date and fill all 47 squares!
           </div>
         </div>
       </div>
@@ -414,8 +453,8 @@
     <div class="modal-animate bg-[#FAF7F2] rounded-3xl border border-[#E2D9CB] max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
       <div class="px-5 py-4 bg-white border-b border-[#E6DDD0] flex items-center justify-between">
         <div>
-          <h3 class="text-lg font-extrabold text-[#2C2722]">🧮 365일 수학적 해답 검증 & 블록 좌표 설계</h3>
-          <p class="text-xs text-[#786F65]">64-bit Bitmask Exact Cover 백트래킹 엔진으로 2027년 365일 전체 해답을 실시간 검증합니다</p>
+          <h3 class="text-lg font-extrabold text-[#2C2722]">🧮 365-Day Mathematical Proof &amp; Block Blueprints</h3>
+          <p class="text-xs text-[#786F65]">64-bit bitmask Exact Cover MRV solver verifying all 365 dates of 2027</p>
         </div>
         <button data-close-modal="modal-verify" class="w-9 h-9 rounded-full bg-[#F3EFE8] hover:bg-[#E5DDD0] flex items-center justify-center font-bold text-[#2C2722]">✕</button>
       </div>
@@ -425,15 +464,15 @@
         <div class="bg-white rounded-2xl border border-[#E6DDD0] p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <div class="text-sm font-extrabold text-[#2C2722]">2027년 1월 1일 ~ 12월 31일 (365일) 전수 검증</div>
-              <div id="verify-status-text" class="text-xs text-[#786F65] mt-0.5">버튼을 눌러 365일 전체에 대한 유효 해답을 실시간 계산·검증하세요.</div>
+              <div class="text-sm font-extrabold text-[#2C2722]">Full Verification: Jan 1, 2027 – Dec 31, 2027 (365 Days)</div>
+              <div id="verify-status-text" class="text-xs text-[#786F65] mt-0.5">Run the solver across all 365 days of 2027 to confirm valid 47-square tilings.</div>
             </div>
             <div class="flex items-center gap-2">
               <button id="btn-run-365-verify" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">
-                ▶ 365일 전체 검증 실행
+                ▶ Verify All 365 Days
               </button>
               <button id="btn-download-json" class="px-3.5 py-2 rounded-xl bg-[#2C2722] hover:bg-[#403932] text-white text-xs font-bold shadow-sm transition disabled:opacity-40" disabled>
-                ⬇ 365일 정답 JSON 저장
+                ⬇ Download 365 JSON
               </button>
             </div>
           </div>
@@ -444,23 +483,23 @@
 
           <div id="verify-summary-box" class="hidden grid grid-cols-3 gap-2 pt-1 text-center">
             <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2.5">
-              <div class="text-[11px] text-emerald-700 font-semibold">검증 통과 일수</div>
-              <div id="verify-pass-count" class="text-base font-extrabold text-emerald-900">365 / 365일</div>
+              <div class="text-[11px] text-emerald-700 font-semibold">Verified Days</div>
+              <div id="verify-pass-count" class="text-base font-extrabold text-emerald-900">365 / 365</div>
             </div>
             <div class="bg-[#F7F4EE] border border-[#E2D9CB] rounded-xl p-2.5">
-              <div class="text-[11px] text-[#786F65] font-semibold">총 소요 시간</div>
+              <div class="text-[11px] text-[#786F65] font-semibold">Compute Time</div>
               <div id="verify-elapsed-ms" class="text-base font-extrabold text-[#2C2722]">0 ms</div>
             </div>
             <div class="bg-[#F7F4EE] border border-[#E2D9CB] rounded-xl p-2.5">
-              <div class="text-[11px] text-[#786F65] font-semibold">고정 블록 면적</div>
-              <div class="text-base font-extrabold text-[#2C2722]">10개 = 47칸</div>
+              <div class="text-[11px] text-[#786F65] font-semibold">Fixed Block Area</div>
+              <div class="text-base font-extrabold text-[#2C2722]">10 = 47 cells</div>
             </div>
           </div>
         </div>
 
         <!-- Fixed 10-Piece Coordinate Table -->
         <div class="bg-white rounded-2xl border border-[#E6DDD0] p-4">
-          <h4 class="text-sm font-extrabold text-[#2C2722] mb-2">고정된 10개 폴리오미노 블록 좌표 설계 (총 47칸)</h4>
+          <h4 class="text-sm font-extrabold text-[#2C2722] mb-2">Fixed 10-Polyomino Blueprints (47 Squares Total)</h4>
           <div id="blueprint-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
             <!-- Rendered by JS -->
           </div>
@@ -477,31 +516,31 @@
       </div>
       <div>
         <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">2027 Daily Puzzle Solved!</span>
-        <h3 id="victory-date-title" class="text-2xl font-extrabold text-[#2C2722] mt-1">2027년 1월 1일 완성!</h3>
-        <p class="text-sm text-[#786F65] mt-1">모든 47칸을 완벽하게 채웠습니다.</p>
+        <h3 id="victory-date-title" class="text-2xl font-extrabold text-[#2C2722] mt-1">Jan 1, 2027 Complete!</h3>
+        <p class="text-sm text-[#786F65] mt-1">All 47 remaining squares are cleanly tiled.</p>
       </div>
       <div class="bg-[#FAF7F2] rounded-2xl p-3.5 border border-[#E6DDD0] flex justify-around">
         <div>
-          <div class="text-[11px] text-[#786F65] font-semibold">클리어 시간</div>
+          <div class="text-[11px] text-[#786F65] font-semibold">Solve Time</div>
           <div id="victory-time" class="text-lg font-extrabold text-[#2C2722]">00:00</div>
         </div>
         <div class="w-px bg-[#E6DDD0]"></div>
         <div>
-          <div class="text-[11px] text-[#786F65] font-semibold">힌트 사용</div>
-          <div id="victory-hints" class="text-lg font-extrabold text-[#2C2722]">0회</div>
+          <div class="text-[11px] text-[#786F65] font-semibold">Hints Used</div>
+          <div id="victory-hints" class="text-lg font-extrabold text-[#2C2722]">0</div>
         </div>
         <div class="w-px bg-[#E6DDD0]"></div>
         <div>
-          <div class="text-[11px] text-[#786F65] font-semibold">2027 달성률</div>
+          <div class="text-[11px] text-[#786F65] font-semibold">2027 Progress</div>
           <div id="victory-progress" class="text-lg font-extrabold text-emerald-700">1/365</div>
         </div>
       </div>
       <div class="flex gap-2.5 pt-1">
         <button data-close-modal="modal-victory" class="flex-1 py-3 rounded-xl bg-[#F3EFE8] hover:bg-[#E5DDD0] text-sm font-bold text-[#2C2722] transition">
-          보드 보기
+          View Board
         </button>
         <button id="btn-victory-next-day" class="flex-1 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-sm font-bold text-white shadow-sm transition">
-          다음 날짜 도전 ▶
+          Next Day ▶
         </button>
       </div>
     </div>
@@ -534,9 +573,39 @@
     ];
 
     const MONTHS_EN = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+    const MONTHS_SHORT_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
     const DAYS_EN = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
-    const DAYS_KR = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
+    const DAYS_SHORT_EN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
     const DAYS_IN_MONTH_2027 = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]; // 2027 is not a leap year (365 days)
+
+    // Detect player's local time zone and current local date mapped into 2027 (1..365)
+    function detectLocal2027Date() {
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Local Time';
+      const now = new Date();
+      const localYear = now.getFullYear();
+      const localMonth = now.getMonth(); // 0..11
+      const localDay = now.getDate(); // 1..31
+
+      const formattedLocalNow = now.toLocaleDateString('en-US', {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric',
+        weekday: 'short'
+      });
+
+      // Clamp local month/day into valid 2027 calendar days (e.g., Feb 29 -> Feb 28 in 2027)
+      const clampedMonth = Math.min(Math.max(localMonth, 0), 11);
+      const maxDayIn2027Month = DAYS_IN_MONTH_2027[clampedMonth];
+      const clampedDay = Math.min(Math.max(localDay, 1), maxDayIn2027Month);
+
+      return {
+        timeZone: tz,
+        localYear,
+        formattedLocalNow,
+        monthIdx: clampedMonth,
+        dayNum: clampedDay
+      };
+    }
 
     // Map each active cell (r, c) to a bit index 0..49 for ultra-fast 64-bit BigInt solving
     const cellToBit = Array.from({ length: BOARD_ROWS }, () => Array(BOARD_COLS).fill(-1));
@@ -565,7 +634,7 @@
       {
         id: 0,
         code: 'P1',
-        name: 'Z-테트로미노 (4칸)',
+        name: 'Z-Tetromino (4)',
         color: '#E5989B', // Dusty Rose Pastel
         border: '#C97B7E',
         coords: [[0,0],[0,1],[1,1],[1,2]]
@@ -573,7 +642,7 @@
       {
         id: 1,
         code: 'P2',
-        name: 'L-테트로미노 (4칸)',
+        name: 'L-Tetromino (4)',
         color: '#F2B880', // Warm Apricot Pastel
         border: '#D4985E',
         coords: [[0,0],[1,0],[2,0],[2,1]]
@@ -581,7 +650,7 @@
       {
         id: 2,
         code: 'P3',
-        name: 'O-정사각형 (4칸)',
+        name: 'O-Tetromino (4)',
         color: '#E9D37E', // Soft Butter Yellow
         border: '#CBB45E',
         coords: [[0,0],[0,1],[1,0],[1,1]]
@@ -589,7 +658,7 @@
       {
         id: 3,
         code: 'P4',
-        name: 'L-펜토미노 (5칸)',
+        name: 'L-Pentomino (5)',
         color: '#95C799', // Sage Mint Pastel
         border: '#74A878',
         coords: [[0,0],[1,0],[2,0],[3,0],[3,1]]
@@ -597,7 +666,7 @@
       {
         id: 4,
         code: 'P5',
-        name: 'N-펜토미노 (5칸)',
+        name: 'N-Pentomino (5)',
         color: '#7FC2B8', // Seafoam Teal Pastel
         border: '#5FA399',
         coords: [[0,0],[1,0],[1,1],[2,1],[3,1]]
@@ -605,7 +674,7 @@
       {
         id: 5,
         code: 'P6',
-        name: 'P-펜토미노 (5칸)',
+        name: 'P-Pentomino (5)',
         color: '#89B8DF', // Sky Periwinkle Pastel
         border: '#6898C0',
         coords: [[0,0],[0,1],[1,0],[1,1],[2,0]]
@@ -613,7 +682,7 @@
       {
         id: 6,
         code: 'P7',
-        name: 'U-펜토미노 (5칸)',
+        name: 'U-Pentomino (5)',
         color: '#A7A2DC', // Lavender Pastel
         border: '#8782BD',
         coords: [[0,0],[0,2],[1,0],[1,1],[1,2]]
@@ -621,7 +690,7 @@
       {
         id: 7,
         code: 'P8',
-        name: 'V-펜토미노 (5칸)',
+        name: 'V-Pentomino (5)',
         color: '#CFA0D6', // Orchid Lilac Pastel
         border: '#B080B7',
         coords: [[0,0],[1,0],[2,0],[2,1],[2,2]]
@@ -629,7 +698,7 @@
       {
         id: 8,
         code: 'P9',
-        name: 'Y-펜토미노 (5칸)',
+        name: 'Y-Pentomino (5)',
         color: '#E8A5C0', // Blossom Pink Pastel
         border: '#C985A1',
         coords: [[0,0],[1,0],[1,1],[2,0],[3,0]]
@@ -637,7 +706,7 @@
       {
         id: 9,
         code: 'P10',
-        name: 'Z-펜토미노 (5칸)',
+        name: 'Z-Pentomino (5)',
         color: '#B5C489', // Olive Pistachio Pastel
         border: '#95A569',
         coords: [[0,0],[0,1],[1,1],[2,1],[2,2]]
@@ -817,7 +886,8 @@
         monthStr,
         dayStr,
         dowStr,
-        dowKr: DAYS_KR[dowIdx],
+        dowShort: DAYS_SHORT_EN[dowIdx],
+        monthShort: MONTHS_SHORT_EN[monthIdx],
         isoKey,
         targetMask,
         targetBits: new Set([mBit, dBit, wBit])
@@ -833,7 +903,7 @@
 
     let savedRecords = {
       solvedDates: {}, // { '2027-01-01': { seconds: 42, hints: 0, solvedAt: '...' } }
-      lastPlayedDate: { monthIdx: 0, dayNum: 1 }
+      lastPlayedDate: null
     };
 
     try {
@@ -856,18 +926,16 @@
       }
     }
 
-    // Determine initial 2027 date (if real-world year is 2027 use today, else saved or Jan 1, 2027)
-    const nowReal = new Date();
-    let initialMonth = savedRecords.lastPlayedDate?.monthIdx ?? 0;
-    let initialDay = savedRecords.lastPlayedDate?.dayNum ?? 1;
-    if (nowReal.getFullYear() === 2027) {
-      initialMonth = nowReal.getMonth();
-      initialDay = nowReal.getDate();
-    }
+    // Automatically set date based on player's local time zone on load
+    const localContext = detectLocal2027Date();
+    const initialMonth = localContext.monthIdx;
+    const initialDay = localContext.dayNum;
 
     const state = {
       monthIdx: initialMonth,
       dayNum: initialDay,
+      timeZone: localContext.timeZone,
+      formattedLocalNow: localContext.formattedLocalNow,
       selectedPieceId: 0,
       // Current orientation coords for each of the 10 pieces in the tray
       pieceCoords: PIECES.map((p) => normalizeCoords(p.coords)),
@@ -1178,7 +1246,7 @@
         // Top badge
         const topRow = document.createElement('div');
         topRow.className = 'w-full flex items-center justify-between text-[10px] font-bold text-[#786F65] pointer-events-none mb-1';
-        topRow.innerHTML = `<span>#${piece.id + 1}</span><span>${isPlaced ? '배치됨' : `${piece.coords.length}칸`}</span>`;
+        topRow.innerHTML = `<span>#${piece.id + 1}</span><span>${isPlaced ? 'Placed' : `${piece.coords.length} sq`}</span>`;
         card.appendChild(topRow);
 
         // Piece visual
@@ -1191,12 +1259,14 @@
       });
 
       const selPiece = PIECES[state.selectedPieceId];
-      document.getElementById('selected-piece-label').textContent = `#${selPiece.id + 1} ${selPiece.name}`;
+      document.getElementById('selected-piece-label').textContent = `Block #${selPiece.id + 1} · ${selPiece.name}`;
     }
 
     function updateHeaderAndProgress() {
       const dateInfo = get2027DateInfo(state.monthIdx, state.dayNum);
-      document.getElementById('display-date-kr').textContent = `2027년 ${state.monthIdx + 1}월 ${state.dayNum}일 (${dateInfo.dowKr.slice(0, 1)})`;
+      document.getElementById('timezone-badge').textContent = state.timeZone;
+      document.getElementById('display-date-en').textContent = `${dateInfo.monthShort} ${state.dayNum}, 2027 (${dateInfo.dowShort})`;
+      document.getElementById('local-date-note').textContent = `Local time: ${state.formattedLocalNow}`;
       document.getElementById('target-badge-month').textContent = dateInfo.monthStr;
       document.getElementById('target-badge-day').textContent = dateInfo.dayStr;
       document.getElementById('target-badge-dow').textContent = dateInfo.dowStr;
@@ -1215,11 +1285,11 @@
         filledSquares += pl.cells.length;
       });
       const pct = Math.round((filledSquares / 47) * 100);
-      document.getElementById('progress-label').textContent = `${placedCount} / 10 블록 배치됨 (${filledSquares} / 47칸)`;
+      document.getElementById('progress-label').textContent = `${placedCount} / 10 blocks placed (${filledSquares} / 47 cells)`;
       document.getElementById('progress-percent').textContent = `${pct}%`;
       document.getElementById('progress-bar').style.width = `${pct}%`;
 
-      document.getElementById('hint-count-badge').textContent = `사용 ${state.hintsUsed}회`;
+      document.getElementById('hint-count-badge').textContent = `${state.hintsUsed} used`;
       const totalSolved = Object.keys(savedRecords.solvedDates).length;
       document.getElementById('header-solved-count').textContent = `${totalSolved}/365`;
     }
@@ -1411,16 +1481,16 @@
 
             if (insideBoard) {
               state.placedPieces.set(pieceId, dragState.originalPlacement);
-              showToast('겹치거나 비워둘 날짜 칸에는 놓을 수 없습니다.', 'warning');
+              showToast('Cannot overlap another block or cover the 3 open date squares.', 'warning');
             } else {
               // Returned back to tray!
               state.placedPieces.set(pieceId, dragState.originalPlacement);
               pushUndoState();
               state.placedPieces.delete(pieceId);
-              showToast(`#${pieceId + 1} 블록을 보관함으로 회수했습니다.`, 'info');
+              showToast(`Returned Block #${pieceId + 1} to the tray.`, 'info');
             }
           } else {
-            showToast('놓을 수 없는 위치입니다. 회전하거나 다른 위치에 놓아보세요.', 'warning');
+            showToast('Invalid spot. Try rotating, flipping, or placing elsewhere.', 'warning');
           }
         }
       } else {
@@ -1429,7 +1499,7 @@
           state.placedPieces.set(pieceId, dragState.originalPlacement);
           pushUndoState();
           state.placedPieces.delete(pieceId);
-          showToast(`#${pieceId + 1} 블록을 보관함으로 회수했습니다.`, 'info');
+          showToast(`Returned Block #${pieceId + 1} to the tray.`, 'info');
         }
       }
 
@@ -1449,7 +1519,7 @@
         pushUndoState();
         state.placedPieces.delete(pieceId);
         renderAll();
-        showToast(`#${pieceId + 1} 블록을 보관함으로 가져왔습니다.`, 'info');
+        showToast(`Retrieved Block #${pieceId + 1} back to the tray.`, 'info');
         return;
       }
 
@@ -1563,12 +1633,12 @@
     document.getElementById('btn-hint-one').addEventListener('click', () => {
       const res = getValidCompletionForCurrentBoard();
       if (!res || !res.placements) {
-        showToast('해답을 계산할 수 없습니다.', 'error');
+        showToast('Could not compute a solution for this state.', 'error');
         return;
       }
 
       if (!res.fromCurrent) {
-        showToast('현재 배치된 블록 중 일부가 막혀 있어 초기화 후 힌트를 안내합니다.', 'warning');
+        showToast('Current placement reached a dead end—resetting board for a valid hint.', 'warning');
         pushUndoState();
         state.placedPieces.clear();
       }
@@ -1583,7 +1653,137 @@
       state.hintHighlightCells = targetPl.cells;
       state.hintsUsed++;
       renderAll();
-      showToast(`#${targetPl.pieceId + 1} 블록의 올바른 방향과 위치를 보드에 표시했습니다.`, 'info');
+      showToast(`Highlighted a valid spot and orientation for Block #${targetPl.pieceId + 1}.`, 'info');
+    });
+
+    // Hint 2: Auto-place 1 valid piece onto the board
+    document.getElementById('btn-hint-place').addEventListener('click', () => {
+      if (state.placedPieces.size >= 10) return;
+      const res = getValidCompletionForCurrentBoard();
+      if (!res || !res.placements) return;
+
+      pushUndoState();
+      if (!res.fromCurrent) {
+        state.placedPieces.clear();
+        showToast('Cleared blocked pieces and placed 1 valid block.', 'warning');
+      }
+
+      const targetPl =
+        res.placements.find((p) => p.pieceId === state.selectedPieceId) || res.placements[0];
+
+      state.pieceCoords[targetPl.pieceId] = targetPl.orient.map(([r, c]) => [r, c]);
+      state.placedPieces.set(targetPl.pieceId, {
+        pieceId: targetPl.pieceId,
+        cells: targetPl.cells,
+        coords: targetPl.orient.map(([r, c]) => [r, c])
+      });
+      state.hintHighlightCells = null;
+      state.hintsUsed++;
+
+      // Select next unplaced piece
+      for (let i = 0; i < PIECES.length; i++) {
+        if (!state.placedPieces.has(i)) {
+          state.selectedPieceId = i;
+          break;
+        }
+      }
+
+      renderAll();
+      checkWinCondition(true);
+    });
+
+    // Hint 3: Show full solution for the selected 2027 date
+    document.getElementById('btn-solve-all').addEventListener('click', () => {
+      const dateInfo = get2027DateInfo(state.monthIdx, state.dayNum);
+      const fullSolution = solveBoardState(dateInfo.targetMask, 0);
+      if (!fullSolution) return;
+
+      pushUndoState();
+      state.placedPieces.clear();
+      for (const pl of fullSolution) {
+        state.pieceCoords[pl.pieceId] = pl.orient.map(([r, c]) => [r, c]);
+        state.placedPieces.set(pl.pieceId, {
+          pieceId: pl.pieceId,
+          cells: pl.cells,
+          coords: pl.orient.map(([r, c]) => [r, c])
+        });
+      }
+      state.hintHighlightCells = null;
+      state.hintsUsed += 3;
+      renderAll();
+      showToast(`Filled a verified solution for ${dateInfo.monthShort} ${state.dayNum}, 2027.`, 'success');
+    });
+
+    // Explicit Check Solution button & auto-win detector
+    function checkWinCondition(silentIfIncomplete = false) {
+      const dateInfo = get2027DateInfo(state.monthIdx, state.dayNum);
+      if (state.placedPieces.size < 10) {
+        if (!silentIfIncomplete) {
+          showToast(`${10 - state.placedPieces.size} block(s) still remaining.`, 'warning');
+        }
+        return false;
+      }
+
+      let coveredMask = 0n;
+      let cellCount = 0;
+      state.placedPieces.forEach((pl) => {
+        for (const [r, c] of pl.cells) {
+          const bit = cellToBit[r][c];
+          if (bit !== -1) {
+            coveredMask |= (1n << BigInt(bit));
+            cellCount++;
+          }
+        }
+      });
+
+      const isExactCover =
+        cellCount === 47 &&
+        (coveredMask & dateInfo.targetMask) === 0n &&
+        (coveredMask | dateInfo.targetMask) === ALL_50_MASK;
+
+      if (!isExactCover) {
+        if (!silentIfIncomplete) {
+          showToast('Board does not match yet—check overlaps and open date squares.', 'error');
+        }
+        return false;
+      }
+
+      // Victory!
+      if (!state.isSolvedForCurrentSession) {
+        state.isSolvedForCurrentSession = true;
+        const prevBest = savedRecords.solvedDates[dateInfo.isoKey];
+        if (!prevBest || state.elapsedSeconds < prevBest.seconds) {
+          savedRecords.solvedDates[dateInfo.isoKey] = {
+            seconds: state.elapsedSeconds,
+            hints: state.hintsUsed,
+            solvedAt: new Date().toISOString()
+          };
+        }
+        persistRecords();
+        updateHeaderAndProgress();
+      }
+
+      document.getElementById('victory-date-title').textContent = `${dateInfo.monthShort} ${state.dayNum}, 2027 Solved!`;
+      document.getElementById('victory-time').textContent = formatTime(state.elapsedSeconds);
+      document.getElementById('victory-hints').textContent = `${state.hintsUsed}`;
+      document.getElementById('victory-progress').textContent = `${Object.keys(savedRecords.solvedDates).length}/365`;
+
+      openModal('modal-victory');
+      launchConfetti();
+      return true;
+    }
+
+    document.getElementById('btn-check').addEventListener('click', () => checkWinCondition(false));
+    document.getElementById('btn-undo').addEventListener('click', undo);
+    document.getElementById('btn-redo').addEventListener('click', redo);
+
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      if (state.placedPieces.size === 0) return;
+      pushUndoState();
+      state.placedPieces.clear();
+      state.hintHighlightCells = null;
+      renderAll();
+      showToast('Board cleared.', 'info');
     });
 
     // Hint 2: Auto-place 1 valid piece onto the board
@@ -1760,13 +1960,11 @@
     });
 
     document.getElementById('btn-today-date').addEventListener('click', () => {
-      const now = new Date();
-      if (now.getFullYear() === 2027) {
-        select2027Date(now.getMonth(), now.getDate());
-      } else {
-        select2027Date(0, 1);
-      }
-      showToast('2027년 기준 날짜로 이동했습니다.', 'info');
+      const freshLocal = detectLocal2027Date();
+      state.timeZone = freshLocal.timeZone;
+      state.formattedLocalNow = freshLocal.formattedLocalNow;
+      select2027Date(freshLocal.monthIdx, freshLocal.dayNum);
+      showToast(`Synced to local date (${freshLocal.formattedLocalNow} · ${freshLocal.timeZone}).`, 'info');
     });
 
     function render2027CalendarModal() {
@@ -1779,12 +1977,12 @@
 
         const title = document.createElement('div');
         title.className = 'text-xs font-extrabold text-[#2C2722] mb-2 flex justify-between items-center';
-        title.innerHTML = `<span>2027년 ${m + 1}월 (${MONTHS_EN[m]})</span>`;
+        title.innerHTML = `<span>${MONTHS_SHORT_EN[m]} 2027 (${MONTHS_EN[m]})</span>`;
         card.appendChild(title);
 
         const dowHeader = document.createElement('div');
         dowHeader.className = 'grid grid-cols-7 text-center text-[10px] font-bold text-[#8C8277] mb-1';
-        ['일', '월', '화', '수', '목', '금', '토'].forEach((d) => {
+        ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'].forEach((d) => {
           const s = document.createElement('span');
           s.textContent = d;
           dowHeader.appendChild(s);
@@ -1854,7 +2052,7 @@
         if (curStreak > maxStreak) maxStreak = curStreak;
         prevTime = t;
       }
-      document.getElementById('stat-streak').textContent = `${maxStreak}일`;
+      document.getElementById('stat-streak').textContent = `${maxStreak} days`;
 
       if (count > 0) {
         const bestSec = Math.min(...entries.map(([, v]) => v.seconds));
@@ -1869,7 +2067,7 @@
           .forEach(([iso, info]) => {
             const row = document.createElement('div');
             row.className = 'flex justify-between items-center py-1 border-b border-[#F2ECE1] last:border-none';
-            row.innerHTML = `<span class="font-bold text-[#2C2722]">${iso}</span><span>⏱ ${formatTime(info.seconds)} · 힌트 ${info.hints}회</span>`;
+            row.innerHTML = `<span class="font-bold text-[#2C2722]">${iso}</span><span>⏱ ${formatTime(info.seconds)} · Hints ${info.hints}</span>`;
             listEl.appendChild(row);
           });
       } else {
@@ -1887,7 +2085,7 @@
         const info = document.createElement('div');
         info.innerHTML = `
           <div class="font-extrabold text-[#2C2722]">#${p.id + 1} ${p.name}</div>
-          <div class="text-[11px] font-mono text-[#786F65] mt-0.5">좌표: ${JSON.stringify(p.coords)}</div>
+          <div class="text-[11px] font-mono text-[#786F65] mt-0.5">Coords: ${JSON.stringify(p.coords)}</div>
         `;
         item.appendChild(preview);
         item.appendChild(info);
@@ -1935,21 +2133,21 @@
         // Yield to UI thread per month so progress bar updates smoothly
         const pct = Math.round((processed / 365) * 100);
         progressBar.style.width = `${pct}%`;
-        statusText.textContent = `검증 진행 중... ${processed} / 365일 완료 (${MONTHS_EN[m]})`;
+        statusText.textContent = `Verifying... ${processed} / 365 days checked (${MONTHS_EN[m]})`;
         await new Promise((r) => setTimeout(r, 0));
       }
 
       const elapsed = Math.round(performance.now() - t0);
       state.verified365Dataset = dataset;
 
-      statusText.textContent = `검증 완료! 2027년 365일 모든 날짜에 대해 유효한 47칸 타일링 해답이 존재합니다.`;
-      document.getElementById('verify-pass-count').textContent = `${passCount} / 365일`;
+      statusText.textContent = `Verified! Every single one of the 365 days in 2027 has a valid 47-square tiling.`;
+      document.getElementById('verify-pass-count').textContent = `${passCount} / 365`;
       document.getElementById('verify-elapsed-ms').textContent = `${elapsed} ms`;
       summaryBox.classList.remove('hidden');
 
       btnRun.disabled = false;
       btnDownload.disabled = false;
-      showToast(`365일 전수 검증 성공 (${passCount}/365일, ${elapsed}ms)!`, 'success');
+      showToast(`Verified all ${passCount}/365 days in ${elapsed} ms!`, 'success');
     }
 
     document.getElementById('btn-run-365-verify').addEventListener('click', runFull365Verification);
@@ -1971,7 +2169,7 @@
       a.download = '2027-daily-calendar-puzzle-365-solutions.json';
       a.click();
       URL.revokeObjectURL(url);
-      showToast('2027년 365일 정답 JSON 파일을 다운로드했습니다.', 'success');
+      showToast('Downloaded 2027 365-day solutions JSON.', 'success');
     });
 
     /**
@@ -2064,7 +2262,7 @@
       const initDate = get2027DateInfo(state.monthIdx, state.dayNum);
       const checkInit = solveBoardState(initDate.targetMask, 0);
       if (checkInit) {
-        document.getElementById('verified-badge').textContent = '✓ 365일 해답 검증완료';
+        document.getElementById('verified-badge').textContent = '✓ 365 Days Verified';
       }
 
       renderAll();
