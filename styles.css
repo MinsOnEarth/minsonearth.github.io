@@ -54,3 +54,18 @@ body.is-preview [data-field]{cursor:pointer;outline:1px dashed transparent;outli
 @media(max-width:780px){.puzzle-float-block{top:138px;right:16px;padding:7px 11px 7px 9px}}
 @media(max-width:520px){.puzzle-float-block{top:auto;bottom:72px;right:14px}}
 
+.side-cta-row {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.side-cta-row .button-primary,
+.side-cta-row .button-secondary {
+  justify-content: center;
+  text-align: center;
+  padding: 10px 10px;
+  font-size: 12px;
+  white-space: nowrap;
+}
